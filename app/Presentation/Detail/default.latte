@@ -1,0 +1,58 @@
+{* Product detail page *}
+{block content}
+    {var $productDetails = $product->getProductDetails()}
+    <div class="container my-4">
+        <!-- Breadcrumb / Back link -->
+        <p class="mb-3">
+            <a n:href="Home:default" class="text-decoration-none">← {_'home'}</a>
+        </p>
+        <!-- Title -->
+        <h1 class="mb-4">{_$productDetails->getName()}</h1>
+        <!-- Two-column layout -->
+        <div class="row g-4 align-items-start">
+            <!-- Image column -->
+            <div class="col-12 col-md-6">
+                <div class="ratio ratio-1x1 bg-light rounded d-flex align-items-center justify-content-center overflow-hidden">
+                    <img src="data:image/png;base64,{base64_encode($productDetails->getPhoto())}" alt="{$productDetails->getName()}" class="w-100 h-100 object-fit-contain" style="object-fit: contain;">
+                </div>
+            </div>
+            <!-- Details column -->
+            <div class="col-12 col-md-6">
+                <!-- Description -->
+                <div class="mb-4">
+                    <p class="lead">{$productDetails->getDescription()}</p>
+                </div>
+                <!-- Price -->
+                <div class="mb-3">
+                    <div class="h4 mb-1">{$productDetails->getPrice()|number:2} Kč</div>
+                    <div class="text-muted">
+                        {($productDetails->getPrice() / $currencyManager->getRate(\App\Other\CurrencyEnum::EUR))|number:2}
+               {\App\Other\CurrencyEnum::EUR->currency()}
+                    </div>
+                </div>
+                <div class="dropdown mt-auto" n:snippet="allProducts">
+                    <button class="btn btn-outline-primary dropdown-toggle w-100"
+                            type="button"
+                            id="variantDropdown-{$product->getProductDetails()->getId()}"
+                            data-bs-toggle="dropdown"
+                            data-bs-auto-close="true"
+                            aria-expanded="false">
+                        {_ 'add_to_cart'}
+                    </button>
+                    <ul class="dropdown-menu w-100" aria-labelledby="variantDropdown-{$product->getProductDetails()->getId()}">
+                        {foreach $product->getProductVariants() as $variant}
+                            {var $attributes = $variant->getAttributes()}
+                            <li>
+                                <a type="button" class="dropdown-item ajax" n:href="addToCart! id => $presenter->getParameter('id'), variantID => $variant->getId()">
+                                    {foreach $attributes as $attribute}
+                                        {_$attribute->getName()}: {_$attribute->getValue()}{sep}, {/sep}
+                                    {/foreach}
+                                </a>
+                            </li>
+                        {/foreach}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+{/block}

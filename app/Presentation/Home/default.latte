@@ -1,0 +1,137 @@
+{block content}
+	<div class="container my-4" n:snippet="allProducts">
+		<h1 class="mb-4">{_$presenter->getPresenterHeading()}</h1>
+		<div class="row g-4">
+			{foreach $products as $product}
+				{var $productDetails = $product->getProductDetails()}
+				<div class="col-12 col-sm-6 col-md-4 col-lg-3">
+					<div class="card h-100 shadow-sm">
+						<img src="data:image/png;base64,{base64_encode($productDetails->getPhoto())}" alt="{$productDetails->getName()}"  class="card-img-top">
+						<div class="card-body d-flex flex-column">
+							<!-- Product title -->
+							<h5 class="card-title">
+								<a class="text-decoration-none text-dark" href="{plink Detail:default, id => $productDetails->getId()}">
+									{$productDetails->getName()}
+								</a>
+							</h5>
+							<!-- Short description -->
+							<p class="card-text text-muted small mb-2">
+								{$productDetails->getDescription()}
+							</p>
+							<!-- Product tags -->
+							{if count($productDetails->getTags()) > 0}
+							<p class="card-text text-muted small mb-2">
+								<p>{_'tags'}</p>
+								{foreach $productDetails->getTags() as $tag}
+									<p><span class="badge bg-secondary">{_$tag}</span>{sep} {/sep}</p>
+								{/foreach}
+							</p>
+							{/if}
+							<!-- Price -->
+							<p class="fw-bold mb-3">
+								{$productDetails->getPrice()|number:2} Kč
+							</p>
+							<p class="fw mb-2">
+								{($productDetails->getPrice() / $currencyManager->getRate(\App\Other\CurrencyEnum::EUR))|number:2} {\App\Other\CurrencyEnum::EUR->currency()}
+							</p>
+							<div class="dropdown mt-auto">
+								<button class="btn btn-outline-primary dropdown-toggle w-100"
+										type="button"
+										id="variantDropdown-{$productDetails->getId()}"
+										data-bs-toggle="dropdown"
+										data-bs-auto-close="true"
+										aria-expanded="false">
+									{if strtolower($presenter->getPresenterHeading()) === 'cart'}
+										{_ 'remove_from_cart'}
+									{else}
+										{_ 'add_to_cart'}
+									{/if}
+								</button>
+								<ul class="dropdown-menu w-100" aria-labelledby="variantDropdown-{$productDetails->getId()}">
+									{foreach $product->getProductVariants() as $variant}
+										{var $attributes = $variant->getAttributes()}
+										{for $i = 0; $i < $variant->getQuantity(); $i++}
+											<li>
+												{if strtolower($presenter->getPresenterHeading()) === 'cart'}
+													<a type="button" class="dropdown-item ajax" n:href="removeFromCart! variantID => $variant->getId()">
+														{foreach $attributes as $attribute}
+															{_$attribute->getName()}: {_$attribute->getValue()}{sep}, {/sep}
+														{/foreach}
+													</a>
+												{else}
+													<a type="button" class="dropdown-item ajax" n:href="addToCart! id => $presenter->getParameter('id'), variantID => $variant->getId()">
+														{foreach $attributes as $attribute}
+															{_$attribute->getName()}: {_$attribute->getValue()}{sep}, {/sep}
+														{/foreach}
+													</a>
+												{/if}
+											</li>
+										{/for}
+									{/foreach}
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			{/foreach}
+		</div>
+		{if $presenter->getAction() === 'cart'}
+			{if count($products) === 0}
+				<div class="intro mb-5">
+					<h2 class="text-center">{_ 'empty_cart' }</h2>
+				</div>
+			{else}
+				<div class="container my-4">
+					<div class="row">
+						<div class="col-12">
+							<div class="card mt-4">
+								<div class="card-header">
+									<strong>{_'proceed_order'}</strong>
+								</div>
+								<div class="card-body">
+									{form orderForm}
+										<div class="row g-3">
+											<div class="col-md-6">
+												<div class="mb-3">
+													{label customerName, class => 'form-label'}{_ 'customer_name'}{/label}
+                           {input customerName}
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="mb-3">
+													{label email, class => 'form-label' /}
+                           {input email}
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="mb-3">
+													{label phone, class => 'form-label'}{_ 'phone'}{/label}
+                           {input phone}
+												</div>
+											</div>
+											<div class="col-12">
+												<div class="mb-3">
+													{label address, class => 'form-label'}{_ 'address'}{/label}
+                           {input address}
+												</div>
+											</div>
+											<div class="col-12">
+												<div class="mb-3">
+													{label note, class => 'form-label'}{_ 'note'}{/label}
+                           {input note}
+												</div>
+											</div>
+											<div class="col-12">
+												{input submit}
+											</div>
+										</div>
+									{/form}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			{/if}
+		{/if}
+	</div>
+{/block}

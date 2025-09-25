@@ -1,0 +1,63 @@
+# Czech translations for the website
+
+# Categories translations
+all_products: "Všechny produkty 🔋"
+mobile_phones: "Mobilní telefony 📱"
+apple_phones: "Apple iPhony"
+android_phones: "Android telefony"
+computers: "Počítače 🖥️"
+laptops: "Notebooky"
+personal_computers: "Stolní počítače"
+
+tags: "Štítky 🏷️"
+new_releases: "Nově vydané"
+
+
+home: "Domovská stránka 🏠"
+cart: "Košík 🛒"
+profile: "Profil"
+
+#Homepage
+add_to_cart: "Přidat do košíku"
+remove_from_cart: "Odebrat z košíku"
+
+
+
+# Product attributes
+color: "Barva"
+black: "Černá"
+blue: "Modrá"
+storage: "Úložiště"
+memory_macbook_air_m4: "Paměť"
+
+empty_cart: "Váš košík je prázdný 😕"
+
+about: "O nás"
+about_us_text: "Nabízíme produkty nejvyšší kvality s rychlým doručením a skvělým zákaznickým servisem. Naším cílem je zpříjemnit a zjednodušit nákup online pro každého."
+fast_delivery: "Rychlé doručení"
+fast_delivery_text: "Rychlé doručení našich produktů zajišťuje spokojenost zákazníků."
+secure_payment: "Bezpečná platba"
+secure_payment_text: "Všechny platby jsou zabezpečeny a šifrovány pro Vaši ochranu."
+top_quality: "Nejvyšší kvalita"
+top_quality_text: "Pečlivě vybíráme produkty, abychom zajistili nejvyšší kvalitu."
+customer_support: "Zákaznická podpora"
+customer_support_text: "Náš tým zákaznické podpory je vždy připraven pomoci s jakýmikoli dotazy."
+mobile_friendly: "Optimalizováno pro mobily"
+mobile_friendly_text: "Nakupujte pohodlně na všech zařízeních díky responzivnímu designu."
+special_offers: "Speciální nabídky"
+special_offers_text: "Pravidelně nabízíme slevy a exkluzivní nabídky"
+find_us_here: "Kde nás najdete"
+find_us_here_text: "Naše kanceláře najdete přímo v srdci města Plzně."
+contact_us: "Kontaktujte nás"
+contact_us_text: "Máte otázky nebo potřebujete pomoc? Kdykoliv se ozvěte zavolejte naší zákaznické podpoře."
+phone: "Telefon"
+
+proceed_order: "Dokončení objednávky"
+customer_name: "Jméno a příjmení"
+address: "Adresa"
+note: "Poznámka"
+
+variant_unavailable: "Varianta produktu %name% není dostupná v požadovaném množství. Dostupný sklad: %available%"
+order_success: "Objednávka byla úspěšně vytvořena! Děkujeme za váš nákup."
+
+copyright: "Vytvořeno pro RT–Soft"

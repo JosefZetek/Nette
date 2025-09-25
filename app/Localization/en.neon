@@ -1,0 +1,59 @@
+
+
+all_products: "All Products 🔋"
+mobile_phones: "Mobile Phones 📱"
+apple_phones: "Apple iPhones"
+android_phones: "Android Phones"
+computers: "Computers 🖥️"
+laptops: "Laptops"
+personal_computers: "Personal Computers"
+
+tags: "Tags 🏷️"
+new_releases: "New Releases"
+
+home: "Homepage 🏠"
+cart: "Cart 🛒"
+profile: "Profile"
+
+#Homepage
+add_to_cart: "Add to cart"
+remove_from_cart: "Remove from cart"
+
+# Product attributes
+color: "Color"
+black: "Black"
+blue: "Blue"
+storage: "Storage"
+memory_macbook_air_m4: "Memory"
+
+empty_cart: "Your cart is empty 😕"
+
+about: "About Us"
+about_us_text: "We offer high-quality products with fast delivery and excellent customer service. Our goal is to make online shopping simple, safe, and enjoyable for everyone."
+fast_delivery: "Fast Delivery"
+fast_delivery_text: "Get your products quickly with our reliable shipping service."
+secure_payment: "Secure Payment"
+secure_payment_text: "All transactions are protected and encrypted for your safety."
+top_quality: "Top Quality"
+top_quality_text: "We carefully select products to ensure the best quality."
+customer_support: "Customer Support"
+customer_support_text: "Our support team is always ready to help with any questions."
+mobile_friendly: "Mobile-Friendly"
+mobile_friendly_text: "Shop easily on any device with our responsive design."
+special_offers: "Special Offers"
+special_offers_text: "Ebhiy duscizbtrs abd exclusive deals regularly."
+find_us_here: "Find us here"
+find_us_here_text: "Our offices are located right in the heart of the city of Pilsen."
+contact_us: "Contact Us"
+contact_us_text: "Have questions or need assistance? Reach out to our support team anytime."
+phone: "Phone"
+
+proceed_order: "Proceed with the order"
+customer_name: "Full name"
+address: "Address"
+note: "Note"
+
+variant.unavailable: "The product variant %name% is not available in the requested quantity. Available stock: %available%"
+order_success: "The order has been successfully created! Thank you for your purchase."
+
+copyright: "Made for RT–Soft"

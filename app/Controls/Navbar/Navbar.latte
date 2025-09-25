@@ -1,0 +1,151 @@
+{block content}
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+    <div class="container-fluid">
+
+            <!-- Brand -->
+            <a class="navbar-brand" href="{plink Home:default}">
+                <img src="{$basePath}/img/logo.png" height="25" alt="Logo">
+            </a>
+
+            <!-- Toggler for mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Navbar links -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                <!-- Left side menu -->
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- Categories side menu -->
+                    {foreach $databaseConnection->getRootCategories() as $category}
+                        {var $subcategories = $databaseConnection->getSubcategories($category->id)}
+
+                        {if $subcategories && count($subcategories) > 0}
+                            <li class="nav-item dropdown d-flex align-items-center">
+                                <!-- real category link (navigates) -->
+                                <a class="nav-link" href="{plink Home:category, id => $category->id}">
+                                    {_$category->name}
+                                </a>
+
+                                <!-- separate split toggle button (opens dropdown) -->
+                                <button class="btn btn-link nav-link dropdown-toggle dropdown-toggle-split ms-1 p-0"
+                                        type="button"
+                                        id="navbarDropdown{$category->id}"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                        aria-haspopup="true">
+                                    <span class="visually-hidden">Toggle {$category->name} menu</span>
+                                </button>
+
+                                <!-- dropdown menu -->
+                                <ul class="dropdown-menu" aria-labelledby="navbarDropdown{$category->id}">
+                                    {foreach $subcategories as $subcategory}
+                                        <li>
+                                            <a class="dropdown-item" href="{plink Home:category, id => $subcategory->id}">
+                                                {_$subcategory->name}
+                                            </a>
+                                        </li>
+                                    {/foreach}
+                                </ul>
+                            </li>
+                        {else}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{plink Home:category, id => $category->id}">
+                                    {_$category->name}
+                                </a>
+                            </li>
+                        {/if}
+                    {/foreach}
+
+                    <!-- Tags side menu -->
+                    <li class="nav-item dropdown d-flex align-items-center">
+                        <!-- real category link (navigates) -->
+                        <a class="nav-link" href="{plink Home:tag}">
+                            {_'tags'}
+                        </a>
+
+                        <!-- separate split toggle button (opens dropdown) -->
+                        <button class="btn btn-link nav-link dropdown-toggle dropdown-toggle-split ms-1 p-0"
+                                type="button"
+                                id="navbarDropdownTags"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                aria-haspopup="true">
+                            <span class="visually-hidden">Toggle tags menu</span>
+                        </button>
+
+                        <!-- dropdown menu -->
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownTags">
+
+                            {foreach $databaseConnection->getTags() as $tag}
+                                <li>
+                                    <a class="dropdown-item" href="{plink Home:tag, id => $tag->id}">
+                                        {_$tag->tag_name}
+                                    </a>
+                                </li>
+                            {/foreach}
+                        </ul>
+                    </li>
+
+                </ul>
+
+                <!-- Right side menu -->
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center" href="{plink About:default}">
+                            <i class="fas fas fa-info-circle"></i>
+                        </a>
+                    </li>
+
+                    <!-- Shopping cart -->
+                    <li n:snippet="cartSnippet" class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center" href="{plink Home:cart}">
+                        <span class="position-relative d-inline-block">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge rounded-pill bg-secondary position-absolute top-0 start-100 translate-middle">
+                                {$cartService->getItemCount()}
+                            </span>
+                        </span>
+                        </a>
+                    </li>
+
+                    <!-- Profile -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center" href="#" id="navbarDropdownProfile"
+                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img class="rounded-circle" src="https://mdbootstrap.com/img/new/avatars/2.jpg" height="30" alt="Profile">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownProfile">
+                            <li><a class="dropdown-item" href="#">My profile</a></li>
+                            <li><a class="dropdown-item" href="#">Settings</a></li>
+                            <li><a class="dropdown-item" href="#">Logout</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdownLanguage"
+                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            {$lang->icon()} {strtoupper($lang->value)}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownLanguage">
+                            {foreach App\Other\LanguageEnum::cases() as $case}
+                                <li class="me-3">
+                                    <a href="{plink this, lang => $case->value, id=> $presenter->getParameter('id')}" class="dropdown-item">
+                                        {$case->icon()} {strtoupper($case->value)}
+                                    </a>
+                                </li>
+                            {/foreach}
+                        </ul>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+{/block}
